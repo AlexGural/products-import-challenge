@@ -1,7 +1,12 @@
-.PHONY: build up down sh composer console test psalm cs-fix migrate
+.PHONY: build init up down sh composer console test psalm cs-fix migrate
 
 build:
 	docker compose build
+
+init:
+	docker compose up -d --build
+	docker compose exec products-import composer install
+	docker compose exec products-import php bin/console doctrine:migrations:migrate --no-interaction
 
 up:
 	docker compose up -d --build

@@ -5,9 +5,8 @@ Imports a nested coffee JSONL feed, flattens each variant, and upserts into SQLi
 ## Quick start
 
 ```bash
-make up
-make composer install
-make migrate
+make init
+
 make console app:import data/coffee_feed.jsonl
 ```
 Or via docker compose:
@@ -16,6 +15,7 @@ Or via docker compose:
 docker compose up -d --build
 docker compose exec products-import composer install
 docker compose exec products-import php bin/console do:mi:mi --no-interaction
+
 docker compose exec products-import php bin/console app:import data/coffee_feed.jsonl
 ```
 
