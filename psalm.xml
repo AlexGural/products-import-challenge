@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<psalm
+    errorLevel="3"
+    resolveFromConfigFile="true"
+    findUnusedCode="true"
+    findUnusedPsalmSuppress="true"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="vendor/vimeo/psalm/config.xsd"
+>
+    <projectFiles>
+        <directory name="src"/>
+        <ignoreFiles>
+            <directory name="vendor"/>
+            <directory name="var"/>
+            <directory name="tests"/>
+            <directory name="migrations"/>
+        </ignoreFiles>
+    </projectFiles>
+
+    <issueHandlers>
+        <PossiblyUnusedMethod>
+            <errorLevel type="suppress">
+                <directory name="src/Application"/>
+                <directory name="src/Domain"/>
+                <directory name="src/Infrastructure"/>
+                <directory name="src/Presentation"/>
+            </errorLevel>
+        </PossiblyUnusedMethod>
+
+        <UnusedClass>
+            <errorLevel type="suppress">
+                <directory name="src/Application/Product/Coffee"/>
+                <directory name="src/Infrastructure"/>
+                <directory name="src/Presentation"/>
+            </errorLevel>
+        </UnusedClass>
+
+        <PossiblyUnusedProperty>
+            <errorLevel type="suppress">
+                <directory name="src/Application/Product/Coffee/Dto"/>
+                <directory name="src/Infrastructure/Persistence/Entity"/>
+            </errorLevel>
+        </PossiblyUnusedProperty>
+    </issueHandlers>
+</psalm>

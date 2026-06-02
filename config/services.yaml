@@ -1,0 +1,40 @@
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    _instanceof:
+        App\Domain\Product\Feed\FeedTransformerInterface:
+            tags: ['app.feed_transformer']
+
+    App\Domain\:
+        resource: '../src/Domain/'
+        exclude:
+            - '../src/Domain/**/Model/'
+            - '../src/Domain/**/Exception/'
+
+    App\Application\:
+        resource: '../src/Application/'
+        exclude:
+            - '../src/Application/**/Dto/'
+            - '../src/Application/**/Exception/'
+
+    App\Infrastructure\:
+        resource: '../src/Infrastructure/'
+        exclude:
+            - '../src/Infrastructure/Persistence/Entity/'
+
+    App\Presentation\:
+        resource: '../src/Presentation/'
+
+    App\Domain\Product\Feed\FeedReaderInterface:
+        alias: App\Infrastructure\Reader\JsonLinesFeedReader
+
+    App\Domain\Product\Repository\ProductRepositoryInterface:
+        alias: App\Infrastructure\Persistence\Dbal\DbalProductRepository
+
+    App\Application\Product\FeedTransformerRegistry:
+        arguments:
+            $transformers: !tagged_iterator app.feed_transformer

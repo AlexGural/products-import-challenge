@@ -1,0 +1,34 @@
+.env
+.env.*
+!.env*.dist
+
+/public/bundles/
+/var/
+/vendor/
+
+/phpunit.xml
+.phpunit.result.cache
+/.phpunit.cache/
+
+/.php-cs-fixer.php
+/.php-cs-fixer.cache
+
+/.phpstan.cache/
+/phpstan.neon
+
+/var/data*.db
+
+/compose.override.yaml
+
+/.idea/
+/.vscode/
+.DS_Store
+###> friendsofphp/php-cs-fixer ###
+/.php-cs-fixer.php
+/.php-cs-fixer.cache
+###< friendsofphp/php-cs-fixer ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
